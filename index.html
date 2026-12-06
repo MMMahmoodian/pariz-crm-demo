@@ -1,0 +1,581 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>پریز | سرویس و نگهداری</title>
+  <style>
+    :root{font-family:Tahoma,"Geeza Pro",Arial,sans-serif;color:#142c2a;background:#f2f5f2;--ink:#142c2a;--muted:#526762;--line:#dce6e0;--primary:#146254;--primary-dark:#0c4c41;--white:#fff;--teal:#e2f2e9;--amber:#fff1d7;--red:#fce9e6;--shadow:0 12px 35px #18382c0a}
+    *{box-sizing:border-box}
+    body{margin:0;font-size:15px;line-height:1.75}
+    button,input,select{font:inherit}
+    button{cursor:pointer}
+    :focus-visible{outline:3px solid #2b8a78;outline-offset:3px}
+    h1,h2,h3,p{margin:0}
+    h1{font-size:clamp(28px,4.3vw,39px);line-height:1.4;letter-spacing:-.7px}
+    h2{font-size:19px;line-height:1.5}
+    h3{font-size:16px}
+    small,.muted{color:var(--muted)}
+    .wrap{max-width:1250px;margin:auto;padding-inline:30px}
+    .top{background:var(--white);border-bottom:1px solid var(--line)}
+    .top-inner{min-height:72px;display:flex;align-items:center;gap:32px}
+    .brand{display:flex;align-items:center;gap:10px;font-size:21px;font-weight:bold;white-space:nowrap}
+    .brand-mark{display:grid;place-items:center;width:34px;height:34px;border-radius:9px;background:var(--primary);color:white}
+    .tabs{display:flex;align-items:stretch;gap:7px;align-self:stretch}
+    .tabs button{border:0;background:transparent;color:var(--muted);padding:10px 14px;border-bottom:3px solid transparent;white-space:nowrap}
+    .tabs button[aria-current=page]{color:var(--primary-dark);font-weight:bold;border-color:var(--primary)}
+    .sample{margin-inline-start:auto;color:var(--muted);font-size:12px;white-space:nowrap}
+    main{padding-block:29px 42px}
+    .heading{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;margin-block-end:23px}
+    .heading p{color:var(--muted);margin-top:4px}
+    .buttons,.row-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+    .btn{display:inline-flex;justify-content:center;align-items:center;gap:7px;min-height:42px;padding:7px 15px;border:1px solid #d5e0d9;border-radius:9px;background:white;color:var(--ink);font-weight:bold;white-space:nowrap}
+    .btn:hover{background:#f0f7f2;border-color:#a9c5b8}
+    .primary{background:var(--primary);border-color:var(--primary);color:white}
+    .primary:hover{background:var(--primary-dark);border-color:var(--primary-dark)}
+    .compact{min-height:34px;padding:4px 10px;font-size:12px}
+    .text-btn{color:var(--primary-dark);border:0;background:transparent;padding:0;text-align:right;font-weight:bold}
+    .text-btn:hover{text-decoration:underline}
+    .metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin-block-end:19px}
+    .metric,.panel{background:var(--white);border:1px solid var(--line);border-radius:15px;box-shadow:var(--shadow)}
+    .metric{padding:15px 17px;min-width:0}
+    .metric-label{color:var(--muted);font-size:13px}
+    .metric-value{font-size:26px;font-weight:bold;line-height:1.5;overflow-wrap:anywhere}
+    .metric-value small{font-size:11px;font-weight:normal;white-space:nowrap}
+    .metric.danger{border-top:3px solid #bd6151}
+    .metric.warning{border-top:3px solid #cb8a32}
+    .metric:not(.danger,.warning){border-top:3px solid #79a697}
+    .dashboard-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:17px;align-items:start}
+    .stack{display:grid;gap:14px}
+    .panel{min-width:0;overflow:hidden}
+    .panel-head{padding:15px 17px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+    .panel-head p{font-size:12px;color:var(--muted);margin-top:1px}
+    .queue-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 17px;border-top:1px solid #e8eee9}
+    .queue-row small{display:block;font-size:12px;margin-top:3px}
+    .queue-name{display:flex;flex-wrap:wrap;align-items:center;gap:7px}
+    .pill{display:inline-flex;align-items:center;padding:2px 8px;border-radius:20px;font-size:11px;font-weight:bold;white-space:nowrap}
+    .pill.active{background:var(--teal);color:#205947}
+    .pill.due{background:var(--amber);color:#745004}
+    .pill.late{background:var(--red);color:#862c22}
+    .pill.new{background:#e8eff6;color:#35566e}
+    .chart{display:grid;gap:10px;padding:0 17px 17px}
+    .bar-line{display:grid;grid-template-columns:85px 1fr max-content;align-items:center;gap:9px;font-size:11px}
+    .track{height:9px;border-radius:9px;background:#edf2ed;overflow:hidden}
+    .bar{width:var(--bar);height:100%;border-radius:inherit;background:#408675}
+    .bar.due{background:#b97b2d}.bar.late{background:#b85b4b}.bar.new{background:#6688a1}
+    .bar-value{font-variant-numeric:tabular-nums;font-weight:bold;white-space:nowrap}
+    .toolbar{padding:14px 17px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+    .toolbar input,.toolbar select{width:auto;min-width:170px}
+    .table-wrap{overflow:auto}
+    table{width:100%;border-collapse:collapse;text-align:right}
+    th,td{padding:11px 16px;border-top:1px solid #e8eee9;white-space:nowrap}
+    th{font-size:12px;color:var(--muted);background:#f7faf7}
+    td{font-size:14px}
+    .empty{color:var(--muted);padding:22px 17px;text-align:center}
+    dialog{padding:0;width:min(510px,calc(100% - 24px));max-height:calc(100% - 26px);border:1px solid var(--line);border-radius:16px;color:var(--ink);box-shadow:0 22px 75px #11292245;background:white}
+    dialog::backdrop{background:#122c2780}
+    .dialog-head{display:flex;align-items:center;justify-content:space-between;padding:15px 19px;border-bottom:1px solid var(--line);gap:10px}
+    .dialog-body{padding:17px 19px}
+    .close{min-width:36px;font-size:19px;padding:0 9px}
+    .field{display:grid;gap:4px;margin-bottom:12px}
+    .field label,.field span:first-child{font-weight:bold;font-size:13px}
+    input,select{width:100%;min-height:42px;border-radius:8px;border:1px solid #bfcfc5;background:#fbfdfb;color:var(--ink);padding:6px 10px}
+    input[dir=ltr]{text-align:right}
+    input::placeholder{color:#65776e}
+    .field small{font-size:11px;font-weight:normal}
+    .form-footer{display:flex;gap:8px;margin-top:17px}
+    .error{background:var(--red);color:#842a22;border-radius:8px;padding:7px 10px;margin-top:10px}
+    .details{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:12px 0}
+    .detail{padding:9px 11px;background:#f4f8f4;border-radius:8px;min-width:0;overflow-wrap:anywhere}
+    .detail small{display:block}
+    .history{margin-top:16px}
+    .history p{margin-block:5px;font-size:13px}
+    .success{background:var(--teal);color:#205947;border-radius:8px;padding:7px 10px;margin-bottom:12px}
+    [hidden]{display:none!important}
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+    @media(max-width:950px){.dashboard-grid{grid-template-columns:1fr}.dashboard-grid .stack{grid-template-columns:1fr 1fr}.wrap{padding-inline:19px}}
+    @media(max-width:650px){.wrap{padding-inline:12px}.top-inner{flex-wrap:wrap;gap:0;min-height:0;padding-top:9px}.brand{font-size:18px}.sample{font-size:11px}.tabs{order:3;width:100%;margin-top:3px}.tabs button{padding:7px 13px}.heading{align-items:flex-start;flex-direction:column;gap:10px;margin-bottom:15px}.metrics{grid-template-columns:1fr 1fr;gap:8px}.metric{padding:10px 12px}.metric-value{font-size:21px}.queue-row{align-items:flex-start;flex-direction:column;gap:8px}.dashboard-grid .stack{grid-template-columns:1fr}.toolbar input,.toolbar select{width:100%}main{padding-top:17px}.bar-line{grid-template-columns:76px 1fr max-content}}
+    @media(prefers-reduced-motion:no-preference){.btn,.tabs button{transition:background .15s,color .15s}}
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="top-inner wrap">
+      <div class="brand"><span class="brand-mark" aria-hidden="true">پ</span> آسانسور پریز</div>
+      <nav class="tabs" aria-label="منوی اصلی">
+        <button type="button" data-tab="dashboard" aria-current="page">نمای کلی</button>
+        <button type="button" data-tab="customers">مشتریان</button>
+        <button type="button" data-tab="payments">پرداخت‌ها</button>
+      </nav>
+      <span class="sample">نسخه نمایشی · اطلاعات نمونه</span>
+    </div>
+  </header>
+  <main class="wrap">
+    <section id="dashboard"></section>
+    <section id="customers" hidden></section>
+    <section id="payments" hidden></section>
+  </main>
+  <dialog id="editor" aria-labelledby="dialog-title">
+    <div class="dialog-head">
+      <h2 id="dialog-title"></h2>
+      <button type="button" class="btn close" data-action="close" aria-label="بستن">×</button>
+    </div>
+    <div class="dialog-body" id="dialog-body"></div>
+  </dialog>
+  <script>
+    'use strict';
+    const $ = id => document.getElementById(id);
+    const digits = new Intl.NumberFormat('fa-IR');
+    const inPersian = new Intl.DateTimeFormat('fa-IR-u-ca-persian-nu-latn', {
+      year:'numeric', month:'2-digit', day:'2-digit', timeZone:'UTC',
+    });
+    const tehranDate = new Intl.DateTimeFormat('en-CA', {
+      year:'numeric', month:'2-digit', day:'2-digit', timeZone:'Asia/Tehran',
+    });
+    const monthName = new Intl.DateTimeFormat('fa-IR-u-ca-persian', {month:'long', timeZone:'UTC'});
+    const dayMs = 86400000;
+    const monthOf = date => jalali(date).slice(0,7);
+    const parts = (formatter,date) => Object.fromEntries(formatter.formatToParts(date).map(({type,value}) => [type,value]));
+    const utc = date => new Date(date + 'T12:00:00Z');
+    const iso = date => date.toISOString().slice(0,10);
+    const shift = (date,days) => iso(new Date(utc(date).getTime() + days*dayMs));
+    const today = (() => {
+      const {year,month,day} = parts(tehranDate,new Date());
+      return year+'-'+month+'-'+day;
+    })();
+
+    function jalali(date) {
+      const {year,month,day} = parts(inPersian,utc(date));
+      return [year,month,day].join('/');
+    }
+
+    const localDigits = value => String(value).replace(/[0-9]/g, digit => '۰۱۲۳۴۵۶۷۸۹'[Number(digit)]);
+    const ascii = value => String(value).replace(/[۰-۹٠-٩]/g, digit => {
+      const code = digit.charCodeAt(0);
+      return String(code >= 1776 ? code-1776 : code-1632);
+    });
+    const dateText = value => value ? localDigits(jalali(value)) : '—';
+    const money = value => digits.format(value) + ' ریال';
+    const e = value => String(value ?? '').replace(/[&<>"']/g, match => ({
+      '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;',
+    })[match]);
+
+    function fromJalali(value) {
+      const match = /^(\d{4})[\/-](\d{1,2})[\/-](\d{1,2})$/.exec(ascii(value).trim());
+      if (!match) return null;
+      const [,yearStr,monthStr,dayStr] = match;
+      const [year,month,day] = [yearStr,monthStr,dayStr].map(Number);
+      if (year < 1300 || year > 1500 || month < 1 || month > 12 || day < 1 || day > 31) return null;
+      const target = [year,monthStr.padStart(2,'0'),dayStr.padStart(2,'0')].join('/');
+      const start = Date.UTC(year + 621,2,18,12);
+      let [low,high] = [0,370];
+      while (low <= high) {
+        const mid = Math.floor((low+high)/2);
+        const candidate = iso(new Date(start + mid*dayMs));
+        const key = jalali(candidate);
+        if (key === target) return candidate;
+        if (key < target) low = mid + 1;
+        else high = mid - 1;
+      }
+      return null;
+    }
+
+    const statusLabels = {active:'فعال',due:'نزدیک تمدید',late:'سررسید گذشته',new:'بدون قرارداد'};
+    function status(customer) {
+      if (!customer.expiry) return 'new';
+      if (customer.expiry < today) return 'late';
+      if (customer.expiry <= shift(today,30)) return 'due';
+      return 'active';
+    }
+    const pill = key => `<span class="pill ${key}">${statusLabels[key]}</span>`;
+    const uid = () => globalThis.crypto?.randomUUID?.() ?? Date.now().toString(36)+'-'+Math.random().toString(36).slice(2);
+    const storageKey = 'pariz-crm-demo-persian-v1';
+
+    function seed() {
+      const customers = [
+        ['ساختمان سرو','خانم احمدی',-8],
+        ['مجتمع ارغوان','آقای رضایی',-3],
+        ['ساختمان آفتاب','آقای محمدی',5],
+        ['مجتمع سپیدار','خانم کریمی',16],
+        ['ساختمان باران','آقای حسینی',27],
+        ['مجتمع نارون','خانم رحیمی',75],
+        ['ساختمان بهار','آقای حیدری',119],
+        ['مجتمع نیلوفر','خانم زمانی',183],
+        ['ساختمان مهتاب','',null],
+      ].map(([name,contact,days], i) => ({
+        id:'c'+(i+1),name,contact,phone:'',expiry:days === null ? '' : shift(today,days),
+        contractAmount:days === null ? null : 96000000,followUp:'',note:'',
+      }));
+      const samplePayments = [
+        [1,12000000,0],[4,7000000,1],[6,14000000,3],[2,8000000,5],
+        [3,15000000,28],[7,22000000,31],[6,11000000,48],
+        [5,18000000,61],[1,8000000,72],[2,11000000,89],[4,14000000,96],
+      ].map(([id,amount,days], i) => ({id:'p'+(i+1),customerId:'c'+id,amount,date:shift(today,-days),ref:''}));
+      return {customers,payments:samplePayments};
+    }
+
+    function load() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(storageKey));
+        if (Array.isArray(saved?.customers) && Array.isArray(saved?.payments)) return saved;
+      } catch {}
+      return seed();
+    }
+    let data = load();
+    let currentTab = 'dashboard';
+    let returnFocus;
+    let currentEditor = null;
+    let query = '';
+    let filter = '';
+    const customerById = id => data.customers.find(customer => customer.id === id);
+    const paymentOrder = (a,b) => b.date.localeCompare(a.date);
+
+    function save() {
+      try {
+        localStorage.setItem(storageKey,JSON.stringify(data));
+        return true;
+      } catch { return false; }
+    }
+
+    function button(label,action,id='',classes='') {
+      return `<button type="button" class="btn ${classes}" data-action="${action}"${id ? ` data-id="${e(id)}"` : ''}>${label}</button>`;
+    }
+    function nameButton(customer) {
+      return `<button type="button" class="text-btn" data-action="profile" data-id="${e(customer.id)}">${e(customer.name)}</button>`;
+    }
+    function header(title,desc,actions) {
+      return `<div class="heading"><div><h1>${title}</h1><p>${desc}</p></div><div class="buttons">${actions}</div></div>`;
+    }
+    function metric(label,value,cls='') {
+      return `<div class="metric ${cls}"><div class="metric-label">${label}</div><div class="metric-value">${value}</div></div>`;
+    }
+    function chartRow(label,value,total,display,cls='') {
+      const percent = total ? (value/total)*100 : 0;
+      return `<div class="bar-line"><span>${label}</span><div class="track" aria-hidden="true"><div class="bar ${cls}" style="--bar:${percent}%"></div></div><span class="bar-value">${display}</span></div>`;
+    }
+    function monthPoints() {
+      const points = [];
+      for (let offset=0; offset<130 && points.length<4; offset++) {
+        const date = shift(today,-offset);
+        const key = monthOf(date);
+        if (points.some(point => point.key === key)) continue;
+        points.push({
+          key,label:monthName.format(utc(date)),
+          value:data.payments.filter(payment => monthOf(payment.date) === key).reduce((sum,payment) => sum + payment.amount,0),
+        });
+      }
+      return points.reverse();
+    }
+
+    function renderDashboard() {
+      const counts = {active:0,due:0,late:0,new:0};
+      for (const customer of data.customers) counts[status(customer)]++;
+      const points = monthPoints();
+      const max = Math.max(...points.map(point => point.value),0);
+      const queue = data.customers.filter(customer => {
+        const state = status(customer);
+        return state === 'due' || state === 'late' || (customer.followUp && customer.followUp <= today);
+      }).sort((a,b) => {
+        const rank = customer => status(customer) === 'late' ? 0 : status(customer) === 'due' ? 1 : 2;
+        return rank(a)-rank(b) || (a.expiry || a.followUp).localeCompare(b.expiry || b.followUp);
+      });
+      const entries = queue.map(customer => {
+        const state = status(customer);
+        const info = [
+          customer.expiry ? 'پایان قرارداد: '+dateText(customer.expiry) : '',
+          customer.followUp ? 'پیگیری: '+dateText(customer.followUp) : '',
+        ].filter(Boolean).join(' · ');
+        return `<div class="queue-row">
+          <div><div class="queue-name">${nameButton(customer)}${pill(state)}</div><small>${info}</small></div>
+          <div class="row-actions">
+            ${button('ثبت پیگیری','followup',customer.id,'compact')}
+            ${customer.expiry ? button('تمدید قرارداد','renew',customer.id,'compact') : ''}
+          </div></div>`;
+      });
+      const monthTotal = points.at(-1)?.value ?? 0;
+      $('dashboard').innerHTML = header('نمای کلی', 'امروز: '+dateText(today),
+        button('ثبت مشتری جدید','new','','primary') + button('ثبت پرداخت','payment')) +
+        `<div class="metrics">
+          ${metric('کل مشتریان',digits.format(data.customers.length))}
+          ${metric('نزدیک تمدید تا ۳۰ روز',digits.format(counts.due),'warning')}
+          ${metric('سررسید گذشته',digits.format(counts.late),'danger')}
+          ${metric('دریافتی این ماه',digits.format(monthTotal)+' <small>ریال</small>')}
+        </div>
+        <div class="dashboard-grid">
+          <section class="panel" aria-labelledby="queue-title">
+            <div class="panel-head"><div><h2 id="queue-title">پیگیری‌ها و تمدیدها</h2><p>سررسیدهای گذشته، تمدیدهای نزدیک و پیگیری‌های امروز</p></div></div>
+            ${entries.join('') || '<p class="empty">فعلاً موردی برای پیگیری وجود ندارد.</p>'}
+          </section>
+          <div class="stack">
+            <section class="panel" aria-labelledby="contract-chart-title">
+              <div class="panel-head"><h2 id="contract-chart-title">وضعیت قراردادها</h2></div>
+              <div class="chart">${Object.keys(counts).map(key => chartRow(statusLabels[key],counts[key],data.customers.length,digits.format(counts[key]),key)).join('')}</div>
+            </section>
+            <section class="panel" aria-labelledby="payment-chart-title">
+              <div class="panel-head"><div><h2 id="payment-chart-title">دریافتی به تفکیک ماه</h2><p>چهار ماه اخیر · ریال</p></div></div>
+              <div class="chart">${points.map(point => chartRow(point.label,point.value,max,digits.format(point.value))).join('')}</div>
+            </section>
+          </div>
+        </div>`;
+    }
+
+    function customerRows() {
+      const normalized = value => ascii(value).replace(/[يى]/g,'ی').replace(/ك/g,'ک').toLowerCase();
+      const search = normalized(query.trim());
+      return data.customers.filter(customer => (!filter || status(customer) === filter) &&
+        normalized([customer.name,customer.contact,customer.phone].join(' ')).includes(search))
+        .map(customer => `<tr>
+          <td>${nameButton(customer)}</td><td>${e(customer.contact || '—')}</td><td>${pill(status(customer))}</td>
+          <td>${dateText(customer.expiry)}</td><td>${dateText(customer.followUp)}</td>
+          <td><div class="row-actions">${button('ثبت پرداخت','payment',customer.id,'compact')}${button('پرونده','profile',customer.id,'compact')}</div></td>
+        </tr>`).join('') || '<tr><td class="empty" colspan="6">مشتری‌ای با این مشخصات پیدا نشد.</td></tr>';
+    }
+
+    function renderCustomers() {
+      $('customers').innerHTML = header('مشتریان','جست‌وجو و مشاهده پرونده ساختمان‌ها',
+        button('ثبت مشتری جدید','new','','primary')) +
+        `<div class="panel">
+          <div class="toolbar">
+            <label for="customer-search" class="sr-only">جست‌وجوی مشتری</label>
+            <input id="customer-search" type="search" placeholder="نام ساختمان، مدیر یا شماره تماس" value="${e(query)}">
+            <label for="customer-filter" class="sr-only">وضعیت قرارداد</label>
+            <select id="customer-filter"><option value="">همه وضعیت‌ها</option>
+              ${Object.entries(statusLabels).map(([key,label]) => `<option value="${key}"${key === filter ? ' selected' : ''}>${label}</option>`).join('')}
+            </select>
+          </div>
+          <div class="table-wrap"><table aria-label="فهرست مشتریان">
+            <thead><tr><th>ساختمان یا مشتری</th><th>نام مدیر</th><th>وضعیت قرارداد</th><th>پایان قرارداد</th><th>پیگیری بعدی</th><th>اقدام</th></tr></thead>
+            <tbody id="customer-rows">${customerRows()}</tbody>
+          </table></div>
+        </div>`;
+    }
+
+    function renderPayments() {
+      const rows = [...data.payments].sort(paymentOrder).map(payment => {
+        const customer = customerById(payment.customerId);
+        return `<tr><td>${dateText(payment.date)}</td><td>${customer ? nameButton(customer) : '—'}</td>
+          <td>${money(payment.amount)}</td><td>${e(payment.ref ? localDigits(payment.ref) : '—')}</td></tr>`;
+      }).join('');
+      $('payments').innerHTML = header('پرداخت‌ها','سوابق مبالغ دریافت‌شده',
+        button('ثبت پرداخت','payment','','primary')) +
+        `<div class="panel table-wrap"><table aria-label="سوابق پرداخت‌ها">
+          <thead><tr><th>تاریخ پرداخت</th><th>ساختمان یا مشتری</th><th>مبلغ</th><th>شماره پیگیری بانکی</th></tr></thead>
+          <tbody>${rows || '<tr><td class="empty" colspan="4">هنوز پرداختی ثبت نشده است.</td></tr>'}</tbody>
+        </table></div>`;
+    }
+
+    function render() {
+      renderDashboard();
+      renderCustomers();
+      renderPayments();
+    }
+    function setTab(key) {
+      currentTab = key;
+      for (const nav of document.querySelectorAll('[data-tab]')) {
+        const selected = nav.dataset.tab === currentTab;
+        $(nav.dataset.tab).hidden = !selected;
+        if (selected) nav.setAttribute('aria-current','page');
+        else nav.removeAttribute('aria-current');
+      }
+    }
+
+    function field(name,label,options={}) {
+      const {value='',placeholder='',required=false,mode='text',ltr=false,help=''} = options;
+      return `<div class="field"><label for="form-${name}">${label}</label>
+        <input id="form-${name}" name="${name}" maxlength="100" inputmode="${mode}" ${ltr ? 'dir="ltr"' : ''}
+          value="${e(value)}" placeholder="${e(placeholder)}"${required ? ' required' : ''}
+          ${help ? `aria-describedby="help-${name}"` : ''}>
+        ${help ? `<small id="help-${name}">${help}</small>` : ''}</div>`;
+    }
+    const dateField = (name,label,value='',required=false) => field(name,label,{
+      value:dateText(value).replace('—',''),placeholder:'۱۴۰۵/۰۹/۲۴',required,ltr:true,help:'تاریخ شمسی را به صورت سال/ماه/روز وارد کنید.',
+    });
+
+    function showEditor(title,content) {
+      const dialog = $('editor');
+      $('dialog-title').textContent = title;
+      $('dialog-body').innerHTML = content;
+      if (!dialog.open) {
+        returnFocus = document.activeElement;
+        dialog.showModal();
+      }
+      (dialog.querySelector('input,select,.primary') || dialog.querySelector('.close')).focus();
+    }
+
+    function openForm(kind,id='') {
+      const customer = customerById(id);
+      let fields = '';
+      let title = '';
+      let submit = '';
+      currentEditor = {kind,id};
+      if (kind === 'new') {
+        title = 'ثبت مشتری جدید';
+        submit = 'ذخیره مشتری';
+        fields = field('name','نام ساختمان یا مشتری',{required:true,placeholder:'مثلاً ساختمان بهار'})
+          + field('phone','شماره تماس',{required:true,mode:'tel',ltr:true,placeholder:'۰۹۱۲۱۲۳۴۵۶۷'})
+          + field('contact','نام مدیر یا رابط (اختیاری)')
+          + dateField('expiry','پایان قرارداد (در صورت وجود)');
+      }
+      if (kind === 'payment') {
+        title = 'ثبت پرداخت';
+        submit = 'ذخیره پرداخت';
+        const select = `<div class="field"><label for="form-customer">ساختمان یا مشتری</label>
+          <select id="form-customer" name="customer" required><option value="">انتخاب مشتری</option>
+          ${data.customers.map(record => `<option value="${e(record.id)}"${record.id === id ? ' selected' : ''}>${e(record.name)}</option>`).join('')}
+          </select></div>`;
+        fields = (customer ? `<p class="detail">${e(customer.name)}</p>` : select)
+          + field('amount','مبلغ پرداختی (ریال)',{mode:'numeric',required:true,placeholder:'مثلاً ۱۲٬۰۰۰٬۰۰۰'})
+          + dateField('date','تاریخ پرداخت',today,true)
+          + field('ref','شماره پیگیری بانکی (اختیاری)');
+      }
+      if (kind === 'followup' && customer) {
+        title = 'ثبت پیگیری';
+        submit = 'ذخیره پیگیری';
+        fields = `<p class="detail">${e(customer.name)}</p>`
+          + dateField('date','تاریخ پیگیری',customer.followUp || today,true)
+          + field('note','کار بعدی',{value:customer.note,required:true,placeholder:'مثلاً تماس برای تمدید قرارداد'});
+      }
+      if (kind === 'renew' && customer) {
+        title = customer.expiry ? 'تمدید قرارداد' : 'ثبت قرارداد';
+        submit = 'ذخیره قرارداد';
+        fields = `<p class="detail">${e(customer.name)}<small>پایان فعلی: ${dateText(customer.expiry)}</small></p>`
+          + dateField('expiry','تاریخ پایان جدید','',true)
+          + field('amount','مبلغ قرارداد (ریال)',{
+            mode:'numeric',required:true,value:customer.contractAmount ? digits.format(customer.contractAmount) : '',
+          });
+      }
+      if (!title) return;
+      showEditor(title,`<form id="crm-form" novalidate>
+        ${fields}<p id="form-error" class="error" role="alert" hidden></p>
+        <div class="form-footer"><button type="submit" class="btn primary">${submit}</button>
+          ${button('انصراف',customer ? 'profile' : 'close',id)}</div></form>`);
+      $('editor').querySelector('#crm-form input').focus();
+    }
+
+    function showProfile(id,message='') {
+      const customer = customerById(id);
+      if (!customer) return;
+      currentEditor = null;
+      const payments = data.payments.filter(payment => payment.customerId === id).sort(paymentOrder);
+      const history = payments.map(payment => `<tr><td>${dateText(payment.date)}</td><td>${money(payment.amount)}</td><td>${e(payment.ref ? localDigits(payment.ref) : '—')}</td></tr>`).join('');
+      const phone = customer.phone ? `<bdi dir="ltr">${e(localDigits(customer.phone))}</bdi>` : '—';
+      showEditor(customer.name,`${message ? `<p class="success" role="status">${e(message)}</p>` : ''}${pill(status(customer))}
+        <div class="details">
+          <div class="detail"><small>نام مدیر یا رابط</small>${e(customer.contact || '—')}</div>
+          <div class="detail"><small>شماره تماس</small>${phone}</div>
+          <div class="detail"><small>پایان قرارداد</small>${dateText(customer.expiry)}</div>
+          <div class="detail"><small>مبلغ قرارداد</small>${customer.contractAmount ? money(customer.contractAmount) : '—'}</div>
+          ${customer.followUp ? `<div class="detail"><small>پیگیری بعدی</small>${dateText(customer.followUp)}</div><div class="detail"><small>کار بعدی</small>${e(customer.note)}</div>` : ''}
+        </div>
+        <div class="buttons">
+          ${button('ثبت پرداخت','payment',id,'primary')}
+          ${button('ثبت پیگیری','followup',id)}
+          ${button(customer.expiry ? 'تمدید قرارداد' : 'ثبت قرارداد','renew',id)}
+        </div>
+        <div class="history"><h3>سوابق پرداخت</h3>
+          ${history ? `<div class="table-wrap"><table aria-label="پرداخت‌های این مشتری">
+            <thead><tr><th>تاریخ</th><th>مبلغ</th><th>شماره پیگیری</th></tr></thead><tbody>${history}</tbody></table></div>`
+            : '<p class="muted">هنوز پرداختی برای این مشتری ثبت نشده است.</p>'}
+        </div>`);
+    }
+
+    function positiveAmount(value) {
+      const normalized = ascii(value).replace(/[٬,\s]/g,'');
+      const amount = Number(normalized);
+      return /^\d+$/.test(normalized) && Number.isSafeInteger(amount) && amount > 0 ? amount : null;
+    }
+    function formError(name,message) {
+      const error = $('form-error');
+      error.hidden = false;
+      error.textContent = message;
+      $('form-'+name)?.focus();
+    }
+
+    function submitForm(form) {
+      if (!currentEditor) return;
+      const {kind,id} = currentEditor;
+      const fields = new FormData(form);
+      const value = key => String(fields.get(key) ?? '').trim();
+      const customer = customerById(id);
+      let target = id;
+      let message = '';
+      if (kind === 'new') {
+        const name = value('name');
+        const phone = ascii(value('phone')).replace(/[\s()-]/g,'');
+        const expiry = value('expiry') ? fromJalali(value('expiry')) : '';
+        if (!name) return formError('name','نام ساختمان یا مشتری را وارد کنید.');
+        if (!/^(?:0\d{10}|\+98\d{10})$/.test(phone)) return formError('phone','شماره تماس را با پیش‌شماره وارد کنید.');
+        if (expiry === null) return formError('expiry','تاریخ پایان قرارداد را به‌درستی وارد کنید.');
+        target = uid();
+        data.customers.push({id:target,name,phone,contact:value('contact'),expiry,contractAmount:null,followUp:'',note:''});
+        message = 'مشتری ثبت شد.';
+      }
+      if (kind === 'payment') {
+        target = id || value('customer');
+        const amount = positiveAmount(value('amount'));
+        const date = fromJalali(value('date'));
+        if (!customerById(target)) return formError('customer','مشتری را انتخاب کنید.');
+        if (!amount) return formError('amount','مبلغ پرداختی را به ریال و بیشتر از صفر وارد کنید.');
+        if (!date || date > today) return formError('date','تاریخ پرداخت باید امروز یا قبل از امروز باشد.');
+        data.payments.unshift({id:uid(),customerId:target,amount,date,ref:value('ref')});
+        message = 'پرداخت ثبت شد.';
+      }
+      if (kind === 'followup' && customer) {
+        const date = fromJalali(value('date'));
+        const note = value('note');
+        if (!date || date < today) return formError('date','تاریخ پیگیری باید امروز یا بعد از امروز باشد.');
+        if (!note) return formError('note','کار بعدی را بنویسید.');
+        Object.assign(customer,{followUp:date,note});
+        message = 'پیگیری ثبت شد.';
+      }
+      if (kind === 'renew' && customer) {
+        const expiry = fromJalali(value('expiry'));
+        const amount = positiveAmount(value('amount'));
+        if (!expiry || expiry <= today || (customer.expiry && expiry <= customer.expiry)) {
+          return formError('expiry','تاریخ پایان جدید باید بعد از امروز و پایان قرارداد فعلی باشد.');
+        }
+        if (!amount) return formError('amount','مبلغ قرارداد را به ریال و بیشتر از صفر وارد کنید.');
+        Object.assign(customer,{expiry,contractAmount:amount,followUp:'',note:''});
+        message = 'قرارداد ذخیره شد.';
+      }
+      if (!message) return;
+      const persisted = save();
+      render();
+      showProfile(target,persisted ? message : message+' تا زمان باز بودن این صفحه قابل مشاهده است.');
+    }
+
+    document.addEventListener('click',event => {
+      const target = event.target.closest('button');
+      if (target?.dataset.tab) setTab(target.dataset.tab);
+      const action = target?.dataset.action;
+      if (!action) return;
+      const id = target.dataset.id ?? '';
+      if (action === 'profile') showProfile(id);
+      else if (action === 'close') $('editor').close();
+      else openForm(action,id);
+    });
+    document.addEventListener('submit',event => {
+      if (event.target.id !== 'crm-form') return;
+      event.preventDefault();
+      submitForm(event.target);
+    });
+    document.addEventListener('input',event => {
+      if (event.target.id !== 'customer-search') return;
+      query = event.target.value;
+      $('customer-rows').innerHTML = customerRows();
+    });
+    document.addEventListener('change',event => {
+      if (event.target.id !== 'customer-filter') return;
+      filter = event.target.value;
+      $('customer-rows').innerHTML = customerRows();
+    });
+    $('editor').addEventListener('close',() => {
+      currentEditor = null;
+      if (returnFocus?.isConnected) returnFocus.focus();
+      else document.querySelector('[aria-current="page"]')?.focus();
+    });
+    render();
+  </script>
+</body>
+</html>
