@@ -1244,7 +1244,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     function fitMap() {
       const locations = mapCustomers().map(locationOf);
       if (!locations.length) customerMap.setView(tehran,12);
-      else customerMap.fitBounds(L.latLngBounds(locations),{padding:[40,40],maxZoom:14});
+      else customerMap.fitBounds(L.latLngBounds(locations),{padding:[40,40],maxZoom:14,animate:false});
     }
 
     function showMap() {
@@ -1253,7 +1253,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         renderMapMarkers();
         return;
       }
-      customerMap = L.map('map-canvas',{zoomControl:false,scrollWheelZoom:false,minZoom:4,maxZoom:19}).setView(tehran,12);
+      customerMap = L.map('map-canvas',{zoomControl:false,scrollWheelZoom:false,fadeAnimation:false,minZoom:4,maxZoom:19}).setView(tehran,12);
       L.control.zoom({position:'topright',zoomInTitle:'بزرگ‌نمایی',zoomOutTitle:'کوچک‌نمایی'}).addTo(customerMap);
       customerMap.attributionControl.setPrefix(false);
       const note = $('map-note');
