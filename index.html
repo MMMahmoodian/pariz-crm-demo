@@ -922,7 +922,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     <section id="customers" hidden></section>
     <section id="payments" hidden></section>
     <section id="map-view" hidden>
-      <div class="heading"><div><h1>نقشه مشتریان</h1><p>برای مشاهده پرونده، نشانِ ساختمان را انتخاب کنید.</p></div></div>
+      <div class="heading"><div><h1>نقشه مشتریان تهران</h1><p>برای مشاهده پرونده، نشانِ ساختمان را انتخاب کنید.</p></div></div>
       <div class="panel">
         <div class="map-toolbar">
           <label for="map-filter">وضعیت قرارداد</label>
@@ -1550,6 +1550,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       else document.querySelector('[aria-current="page"]')?.focus();
     });
     render();
+    function openLinkedMap() {
+      if (globalThis.location?.hash === '#map') setTab('map-view');
+    }
+    globalThis.addEventListener?.('hashchange',openLinkedMap);
+    openLinkedMap();
   </script>
 </body>
 </html>
